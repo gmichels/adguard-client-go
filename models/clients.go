@@ -26,14 +26,12 @@ type WhoisInfo map[string]string
 
 // Client - Client information
 type Client struct {
-	Name                string   `json:"name" description:"Name"`
-	Ids                 []string `json:"ids" description:"IP, CIDR, MAC, or ClientID."`
-	UseGlobalSettings   bool     `json:"use_global_settings"`
-	FilteringEnabled    bool     `json:"filtering_enabled"`
-	ParentalEnabled     bool     `json:"parental_enabled"`
-	SafebrowsingEnabled bool     `json:"safebrowsing_enabled"`
-	// Deprecated: SafesearchEnabled, use SafeSearch instead
-	SafesearchEnabled        bool             `json:"safesearch_enabled"`
+	Name                     string           `json:"name" description:"Name"`
+	Ids                      []string         `json:"ids" description:"IP, CIDR, MAC, or ClientID."`
+	UseGlobalSettings        bool             `json:"use_global_settings"`
+	FilteringEnabled         bool             `json:"filtering_enabled"`
+	ParentalEnabled          bool             `json:"parental_enabled"`
+	SafebrowsingEnabled      bool             `json:"safebrowsing_enabled"`
 	SafeSearch               SafeSearchConfig `json:"safe_search"`
 	UseGlobalBlockedServices bool             `json:"use_global_blocked_services"`
 	BlockedServicesSchedule  Schedule         `json:"blocked_services_schedule"`
@@ -75,16 +73,15 @@ type ClientFindEntry map[string]ClientFindSubEntry
 
 // ClientFindSubEntry - Client information
 type ClientFindSubEntry struct {
-	Name                string   `json:"name" description:"Name"`
-	Ids                 []string `json:"ids" decription:"IP, CIDR, MAC, or ClientID."`
-	UseGlobalSettings   bool     `json:"use_global_settings"`
-	FilteringEnabled    bool     `json:"filtering_enabled"`
-	ParentalEnabled     bool     `json:"parental_enabled"`
-	SafebrowsingEnabled bool     `json:"safebrowsing_enabled"`
-	// Deprecated: SafesearchEnabled, use SafeSearch instead
-	SafesearchEnabled        bool             `json:"safesearch_enabled"` // deprecated
+	Name                     string           `json:"name" description:"Name"`
+	Ids                      []string         `json:"ids" decription:"IP, CIDR, MAC, or ClientID."`
+	UseGlobalSettings        bool             `json:"use_global_settings"`
+	FilteringEnabled         bool             `json:"filtering_enabled"`
+	ParentalEnabled          bool             `json:"parental_enabled"`
+	SafebrowsingEnabled      bool             `json:"safebrowsing_enabled"`
 	SafeSearch               SafeSearchConfig `json:"safe_search"`
 	UseGlobalBlockedServices bool             `json:"use_global_blocked_services"`
+	BlockedServicesSchedule  Schedule         `json:"blocked_services_schedule"`
 	BlockedServices          []string         `json:"blocked_services"`
 	Upstreams                []string         `json:"upstreams"`
 	WhoisInfo                WhoisInfo        `json:"whois_info"`
@@ -92,4 +89,6 @@ type ClientFindSubEntry struct {
 	DisallowedRule           string           `json:"disallowed_rule" description:"The rule due to which the client is disallowed. If disallowed is set to true, and this string is empty, then the client IP is disallowed by the \"allowed IP list\", that is it is not included in the allowed list."`
 	IgnoreQuerylog           bool             `json:"ignore_querylog"`
 	IgnoreStatistics         bool             `json:"ignore_statistics"`
+	UpstreamsCacheEnabled    bool             `json:"upstreams_cache_enabled"`
+	UpstreamsCacheSize       uint             `json:"upstreams_cache_size"`
 }

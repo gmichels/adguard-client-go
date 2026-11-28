@@ -13,8 +13,8 @@ func TestQuerylog(t *testing.T) {
 
 	// case 1: Valid parameters
 	limit := 10
-	responseStatus := "rewritten"
-	result, err := adg.Querylog(nil, nil, &limit, nil, &responseStatus)
+	reasons := []string{"Rewrite"}
+	result, err := adg.Querylog(nil, nil, &limit, nil, reasons)
 
 	// assertions
 	assert.NoError(t, err)
@@ -23,9 +23,10 @@ func TestQuerylog(t *testing.T) {
 	assert.Len(t, result.Data, 2)
 	// ensure the first entry has the expected information
 	assert.Equal(t, result.Data[0].Question.Name, "example.org")
+	assert.Equal(t, result.Data[0].Reason, "Rewrite")
 
 	// case 2: Missing `limit`
-	result, err = adg.Querylog(nil, nil, nil, nil, &responseStatus)
+	result, err = adg.Querylog(nil, nil, nil, nil, reasons)
 
 	// assertions
 	assert.NoError(t, err)
@@ -33,7 +34,7 @@ func TestQuerylog(t *testing.T) {
 	// ensure at least 1 query log entry is returned
 	assert.GreaterOrEqual(t, len(result.Data), 1)
 
-	// case 3: Missing `responseStatus`
+	// case 3: Missing `reason`
 	result, err = adg.Querylog(nil, nil, &limit, nil, nil)
 
 	// assertions
@@ -42,7 +43,7 @@ func TestQuerylog(t *testing.T) {
 	// ensure at least 1 query log entry is returned
 	assert.GreaterOrEqual(t, len(result.Data), 1)
 
-	// case 4: Missing both `limit` and `responseStatus`
+	// case 4: Missing both `limit` and `reason`
 	result, err = adg.Querylog(nil, nil, nil, nil, nil)
 
 	// assertions
@@ -72,8 +73,7 @@ func TestQuerylog_NewRequestError(t *testing.T) {
 
 	// call the method with valid parameters
 	limit := 10
-	responseStatus := "rewritten"
-	result, err := adg.Querylog(nil, nil, &limit, nil, &responseStatus)
+	result, err := adg.Querylog(nil, nil, &limit, nil, []string{"Rewrite"})
 
 	// assertions
 	assert.Nil(t, result)
@@ -87,8 +87,7 @@ func TestQuerylog_DoRequestError(t *testing.T) {
 
 	// call the method with valid parameters
 	limit := 10
-	responseStatus := "rewritten"
-	result, err := adg.Querylog(nil, nil, &limit, nil, &responseStatus)
+	result, err := adg.Querylog(nil, nil, &limit, nil, []string{"Rewrite"})
 
 	// assertions
 	assert.Nil(t, result)
@@ -103,8 +102,7 @@ func TestQuerylog_InvalidJSONError(t *testing.T) {
 
 	// call the method with valid parameters
 	limit := 10
-	responseStatus := "rewritten"
-	result, err := adg.Querylog(nil, nil, &limit, nil, &responseStatus)
+	result, err := adg.Querylog(nil, nil, &limit, nil, []string{"Rewrite"})
 
 	// assertions
 	assert.Nil(t, result)

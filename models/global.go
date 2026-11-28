@@ -22,9 +22,9 @@ type DNSInfo struct {
 
 // DNSConfig - DNS server configuration
 type DNSConfig struct {
-	BootstrapDns                 []string `json:"bootstrap_dns" description:"Bootstrap servers, port is optional after colon. Empty value will reset it to default values."`
-	UpstreamDns                  []string `json:"upstream_dns" description:"Upstream servers, port is optional after colon. Empty value will reset it to default values."`
-	FallbackDns                  []string `json:"fallback_dns" description:"List of fallback DNS servers used when upstream DNS servers are not responding. Empty value will clear the list."`
+	BootstrapDns                 []string `json:"bootstrap_dns" description:"Bootstrap servers, port is optional after colon. Empty value resets to defaults. Lines starting with # are comments."`
+	UpstreamDns                  []string `json:"upstream_dns" description:"Upstream servers, port is optional after colon. Empty value resets to defaults. Lines starting with # are comments."`
+	FallbackDns                  []string `json:"fallback_dns" description:"Fallback DNS servers used when upstream servers are not responding. Empty value clears the list. Lines starting with # are comments."`
 	UpstreamDnsFile              string   `json:"upstream_dns_file"`
 	ProtectionEnabled            bool     `json:"protection_enabled"`
 	RateLimit                    uint     `json:"ratelimit"`
@@ -49,7 +49,7 @@ type DNSConfig struct {
 	UpstreamMode                 string   `json:"upstream_mode" description:"Upstream modes enumeration."`
 	UsePrivatePtrResolvers       bool     `json:"use_private_ptr_resolvers"`
 	ResolveClients               bool     `json:"resolve_clients"`
-	LocalPtrUpstreams            []string `json:"local_ptr_upstreams" description:"Upstream servers, port is optional after colon. Empty value will reset it to default values."`
+	LocalPtrUpstreams            []string `json:"local_ptr_upstreams" description:"Upstream servers, port is optional after colon. Empty value resets to defaults. Lines starting with # are comments."`
 	UpstreamTimeout              uint     `json:"upstream_timeout" description:"The number of seconds to wait for a response from the upstream server"`
 }
 
@@ -61,9 +61,9 @@ type SetProtectionRequest struct {
 
 // UpstreamsConfig - Upstream configuration to be tested
 type UpstreamsConfig struct {
-	BootstrapDns    []string `json:"bootstrap_dns" description:"Bootstrap DNS servers, port is optional after colon."`
-	UpstreamDns     []string `json:"upstream_dns" description:"Upstream DNS servers, port is optional after colon."`
-	FallbackDns     []string `json:"fallback_dns,omitempty" description:"Fallback DNS servers, port is optional after colon."`
+	BootstrapDns    []string `json:"bootstrap_dns" description:"Bootstrap DNS servers, port is optional after colon. Lines starting with # are comments."`
+	UpstreamDns     []string `json:"upstream_dns" description:"Upstream DNS servers, port is optional after colon. Lines starting with # are comments."`
+	FallbackDns     []string `json:"fallback_dns,omitempty" description:"Fallback DNS servers, port is optional after colon. Lines starting with # are comments."`
 	PrivateUpstream []string `json:"private_upstream" description:"Local PTR resolvers, port is optional after colon."`
 }
 
