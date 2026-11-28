@@ -46,7 +46,7 @@ type DNSConfig struct {
 	CacheTtlMax                  uint     `json:"cache_ttl_max"`
 	CacheEnabled                 bool     `json:"cache_enabled" description:"Enables or disables the DNS response cache. If cache is enabled, companion field cache_size must be present and greater than 0 or dns.cache_size in config must be > 0."`
 	CacheOptimistic              bool     `json:"cache_optimistic"`
-	UpstreamMode                 string   `json:"upstream_mode" description:"Upstream modes enumeration."`
+	UpstreamMode                 string   `json:"upstream_mode,omitempty" description:"Upstream modes enumeration."`
 	UsePrivatePtrResolvers       bool     `json:"use_private_ptr_resolvers"`
 	ResolveClients               bool     `json:"resolve_clients"`
 	LocalPtrUpstreams            []string `json:"local_ptr_upstreams" description:"Upstream servers, port is optional after colon. Empty value will reset it to default values."`
