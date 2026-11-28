@@ -36,7 +36,7 @@ func (c *ADG) DhcpStatus() (*models.DhcpStatus, error) {
 }
 
 // DhcpInterfaces - Gets the available DHCP interfaces
-func (c *ADG) DhcpInterfaces() (*models.NetInterfaces, error) {
+func (c *ADG) DhcpInterfaces() (*models.DHCPNetInterfaces, error) {
 	// initialize request
 	req, err := http.NewRequest("GET", fmt.Sprintf("%s/control/dhcp/interfaces", c.HostURL), nil)
 	if err != nil {
@@ -50,7 +50,7 @@ func (c *ADG) DhcpInterfaces() (*models.NetInterfaces, error) {
 	}
 
 	// convert response to object
-	var netInterfaces models.NetInterfaces
+	var netInterfaces models.DHCPNetInterfaces
 	err = json.Unmarshal(body, &netInterfaces)
 	if err != nil {
 		return nil, err

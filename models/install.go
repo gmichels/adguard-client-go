@@ -13,6 +13,7 @@ type CheckConfigRequest struct {
 	Dns         CheckConfigRequestInfo `json:"dns"`
 	Web         CheckConfigRequestInfo `json:"web"`
 	SetStaticIp bool                   `json:"set_static_ip"`
+	Language    string                 `json:"language,omitempty"`
 }
 
 // CheckConfigRequestInfo
@@ -24,9 +25,10 @@ type CheckConfigRequestInfo struct {
 
 // CheckConfigResponse
 type CheckConfigResponse struct {
-	Dns         CheckConfigResponseInfo `json:"dns"`
-	Web         CheckConfigResponseInfo `json:"web"`
-	SetStaticIp CheckConfigStaticIpInfo `json:"set_static_ip"`
+	Dns      CheckConfigResponseInfo `json:"dns"`
+	Language CheckConfigResponseInfo `json:"language"`
+	StaticIp CheckConfigStaticIpInfo `json:"static_ip"`
+	Web      CheckConfigResponseInfo `json:"web"`
 }
 
 // CheckConfigResponseInfo
@@ -49,6 +51,7 @@ type CheckConfigStaticIpInfoStatic string
 type InitialConfiguration struct {
 	Dns      AddressInfo `json:"dns"`
 	Web      AddressInfo `json:"web"`
+	Language string      `json:"language,omitempty"`
 	Username string      `json:"username" description:"Basic auth username"`
 	Password string      `json:"password" description:"Basic auth password"`
 }

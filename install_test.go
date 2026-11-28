@@ -83,6 +83,7 @@ func TestInstallCheckConfig(t *testing.T) {
 			Autofix: true,
 		},
 		SetStaticIp: false,
+		Language:    "pt-br",
 	}
 
 	// call the method
@@ -91,6 +92,7 @@ func TestInstallCheckConfig(t *testing.T) {
 	// assertions
 	assert.NoError(t, err)
 	assert.NotNil(t, result)
+	assert.Equal(t, "", result.Language.Status)
 }
 
 // Test InstallCheckConfig - Error initializing request
