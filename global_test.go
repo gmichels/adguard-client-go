@@ -451,7 +451,7 @@ func TestUpdate(t *testing.T) {
 	// assertions
 	assert.Error(t, err)
 	// ensure a specific error message
-	assert.Equal(t, "status: 400, body: /update request isn't allowed now\n", err.Error())
+	assert.Equal(t, "status: 400, body: update request isn't allowed now\n", err.Error())
 }
 
 // Test Update - Error initializing request

@@ -12,11 +12,11 @@ type DhcpStatus struct {
 
 // DhcpConfigV4
 type DhcpConfigV4 struct {
-	GatewayIp     string `json:"gateway_ip,omitempty"`
-	SubnetMask    string `json:"subnet_mask,omitempty"`
-	RangeStart    string `json:"range_start,omitempty"`
-	RangeEnd      string `json:"range_end,omitempty"`
-	LeaseDuration uint64 `json:"lease_duration,omitempty"`
+	GatewayIp     string `json:"gateway_ip"`
+	SubnetMask    string `json:"subnet_mask"`
+	RangeStart    string `json:"range_start"`
+	RangeEnd      string `json:"range_end"`
+	LeaseDuration uint64 `json:"lease_duration"`
 }
 
 // DhcpConfigV6
@@ -45,6 +45,18 @@ type NetInterfaces map[string]NetInterface
 
 // NetInterface - Network interface info
 type NetInterface struct {
+	Flags           string   `json:"flags" description:"Flags could be any combination of the following values, divided by the \"|\" character: \"up\", \"broadcast\", \"loopback\", \"pointtopoint\" and \"multicast\"."`
+	HardwareAddress string   `json:"hardware_address"`
+	IpAddresses     []string `json:"ip_addresses" description:"The addresses of the interface."`
+	Mtu             int      `json:"mtu" description:"MTU value of the interface."`
+	Name            string   `json:"name"`
+}
+
+// DHCPNetInterfaces - DHCP network interfaces dictionary, keys are interface names.
+type DHCPNetInterfaces map[string]DHCPNetInterface
+
+// DHCPNetInterface - DHCP network interface info.
+type DHCPNetInterface struct {
 	Flags           string   `json:"flags" description:"Flags could be any combination of the following values, divided by the \"|\" character: \"up\", \"broadcast\", \"loopback\", \"pointtopoint\" and \"multicast\"."`
 	GatewayIp       string   `json:"gateway_ip" description:"The IP address of the gateway."`
 	HardwareAddress string   `json:"hardware_address"`

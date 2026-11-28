@@ -4,39 +4,39 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"net/url"
 	"strings"
 
 	"github.com/gmichels/adguard-client-go/models"
 )
 
 // Querylog - Get DNS server query log.
-func (c *ADG) Querylog(olderThan *string, offset *int, limit *int, search *string, responseStatus *string) (*models.QueryLog, error) {
-	// create query parameters dynamically
-	queryParams := ""
-	queryParamsList := []string{}
+func (c *ADG) Querylog(olderThan *string, offset *int, limit *int, search *string, reasons []string) (*models.QueryLog, error) {
+	queryParams := url.Values{}
 
 	if olderThan != nil && *olderThan != "" {
-		queryParamsList = append(queryParamsList, fmt.Sprintf("older_than=%s", *olderThan))
+		queryParams.Set("older_than", *olderThan)
 	}
 	if offset != nil && *offset != 0 {
-		queryParamsList = append(queryParamsList, fmt.Sprintf("offset=%d", *offset))
+		queryParams.Set("offset", fmt.Sprintf("%d", *offset))
 	}
 	if limit != nil && *limit != 0 {
-		queryParamsList = append(queryParamsList, fmt.Sprintf("limit=%d", *limit))
+		queryParams.Set("limit", fmt.Sprintf("%d", *limit))
 	}
 	if search != nil && *search != "" {
-		queryParamsList = append(queryParamsList, fmt.Sprintf("search=%s", *search))
+		queryParams.Set("search", *search)
 	}
-	if responseStatus != nil && *responseStatus != "" {
-		queryParamsList = append(queryParamsList, fmt.Sprintf("response_status=%s", *responseStatus))
+	for _, reason := range reasons {
+		queryParams.Add("reason", reason)
 	}
 
-	if len(queryParamsList) > 0 {
-		queryParams = "?" + strings.Join(queryParamsList, "&")
+	queryString := queryParams.Encode()
+	if queryString != "" {
+		queryString = "?" + queryString
 	}
 
 	// initialize request
-	req, err := http.NewRequest("GET", fmt.Sprintf("%s/control/querylog%s", c.HostURL, queryParams), nil)
+	req, err := http.NewRequest("GET", fmt.Sprintf("%s/control/querylog%s", c.HostURL, queryString), nil)
 	if err != nil {
 		return nil, err
 	}
