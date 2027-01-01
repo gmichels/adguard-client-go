@@ -5,7 +5,7 @@ on:
     paths:
       - "**.go"
       - go.mod
-      - ".github/workflows/format.yml"
+      - ".github/workflows/format.yaml"
   # allow this workflow to be called from other workflows
   workflow_call:
 
@@ -20,10 +20,10 @@ jobs:
   format:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.ref }}
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v7
         with:
           go-version-file: "go.mod"
       - name: Format Go code
